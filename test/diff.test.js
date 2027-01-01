@@ -256,6 +256,18 @@ test('file heuristics identify migrations, payments, dependencies, APIs, tests a
     '.env.local': 'secrets',
   }))
     assert.equal(parsePatch(patch(k))[0].signals[0].key, v)
+  for (const file of [
+    'bun.lock',
+    'deno.lock',
+    'mix.lock',
+    'Pipfile.lock',
+    'src/App/App.csproj',
+    'Directory.Packages.props',
+    'src/App/packages.lock.json',
+  ])
+    assert.deepEqual(parsePatch(patch(file))[0].signals.map((s) => s.key), ['deps'], file)
+  for (const file of ['src/lock.js', 'cabin.lock', 'docs/csproj.html', 'Directory.Build.props'])
+    assert.deepEqual(parsePatch(patch(file))[0].signals, [], file)
   assert.equal(parsePatch(patch('lib/a.test.js', 'it.skip("x")'))[0].signals[0].key, 'tests')
   assert.equal(parsePatch(patch('README.md'))[0].kind, 'docs')
 })
