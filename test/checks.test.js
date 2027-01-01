@@ -424,3 +424,18 @@ test('pytest summaries can start with deselected tests or reruns', () => {
     format: 'pytest', passed: 0, failed: 1, skipped: 0,
   })
 })
+
+test('unittest summaries report counts when tests fail', () => {
+  const run = (total, end) => {
+    const c = counts(`.F\nRan ${total} tests in 0.001s\n\n${end}\n`)
+    return [c.format, c.passed, c.failed, c.skipped]
+  }
+  assert.deepEqual(run(3, 'FAILED (failures=1)'), ['unittest', 2, 1, 0])
+  assert.deepEqual(run(5, 'FAILED (failures=1, errors=2, skipped=1)'), ['unittest', 1, 3, 1])
+  assert.deepEqual(run(4, 'FAILED (errors=1, expected failures=1)'), ['unittest', 2, 1, 1])
+  assert.deepEqual(run(2, 'FAILED (unexpected successes=1)'), ['unittest', 1, 1, 0])
+  // Three subtests of one test failed, and a class that could not be set up ran no tests.
+  assert.deepEqual(run(1, 'FAILED (failures=3)'), ['unittest', 0, 3, 0])
+  assert.deepEqual(run(0, 'FAILED (errors=1)'), ['unittest', 0, 1, 0])
+  assert.deepEqual(run(4, 'OK (skipped=1, expected failures=1)'), ['unittest', 2, 0, 2])
+})
