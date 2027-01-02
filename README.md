@@ -1,12 +1,47 @@
-<img src="lib/icon.png" alt="DiffReceipt" width="92" height="92">
+<div align="center">
 
-# DiffReceipt
+<h1><img src="lib/icon.png" width="34" alt=""> DiffReceipt</h1>
 
 **Stop reviewing your agent’s code blind.**
 
-See which files changed, what the author intended, where to start reviewing and which tests actually ran. DiffReceipt reads Git, so it works with changes from any coding assistant. It runs locally without a model, account or runtime package dependencies.
+See which files changed, where to start reviewing and which tests actually ran.
 
-[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/diffreceipt?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/diffreceipt) [![Build checks](https://github.com/uniqueopensource/DiffReceipt/actions/workflows/ci.yml/badge.svg)](https://github.com/uniqueopensource/DiffReceipt/actions/workflows/ci.yml) · [Release 0.1.0](https://github.com/uniqueopensource/DiffReceipt/releases/tag/v0.1.0) · [MIT](LICENSE)
+[Release 0.1.0](https://github.com/uniqueopensource/DiffReceipt/releases/tag/v0.1.0) · [MIT](LICENSE)
+
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/diffreceipt?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/diffreceipt)
+[![Build checks](https://github.com/uniqueopensource/DiffReceipt/actions/workflows/ci.yml/badge.svg)](https://github.com/uniqueopensource/DiffReceipt/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/DiffReceipt?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/DiffReceipt/stargazers)
+[![License](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
+
+</div>
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/uniqueopensource/DiffReceipt/main/install.ps1 | iex
+```
+
+**Windows (Command Prompt)**
+
+```bat
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/uniqueopensource/DiffReceipt/main/install.ps1 | iex"
+```
+
+**macOS and Linux (Terminal)**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/uniqueopensource/DiffReceipt/main/install.sh | sh
+```
+
+Works on a computer without Node.js or Python. Everything it needs comes along. Run it again any time to update.
+
+Then run it. If the command is not found, open a new terminal window first.
+
+```sh
+diffreceipt
+```
+
+See which files changed, what the author intended, where to start reviewing and which tests actually ran. DiffReceipt reads Git, so it works with changes from any coding assistant. It runs locally without a model, account or runtime package dependencies.
 
 | Get started | Download or open |
 | --- | --- |
