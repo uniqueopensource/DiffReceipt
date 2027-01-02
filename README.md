@@ -10,7 +10,6 @@ See which files changed, where to start reviewing and which tests actually ran.
 
 [![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/diffreceipt?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/diffreceipt)
 [![Build checks](https://github.com/uniqueopensource/DiffReceipt/actions/workflows/ci.yml/badge.svg)](https://github.com/uniqueopensource/DiffReceipt/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/DiffReceipt?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/DiffReceipt/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 
 </div>
